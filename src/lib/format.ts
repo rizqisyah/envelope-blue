@@ -190,6 +190,12 @@ export function formatShortDate(raw?: string | null): string {
  * It ships the pieces separately as `child_of` + `father_name` + `mother_name`, any of
  * which can be blank, so join whatever is there and let the caller supply the fallback.
  */
+function stackParentSentence(sentence: string): string {
+  return sentence
+    .replace(/^(.*?\b(?:dari|of))\s+(?=\S)/i, '$1\n')
+    .replace(/\s*&\s*/g, '\n& ')
+}
+
 export function parentLine(p?: {
   child_of?: string | null
   father_name?: string | null
@@ -201,11 +207,19 @@ export function parentLine(p?: {
   const mother = (p.mother_name || '').trim()
   let parents = ''
   if (father && mother) {
-    parents = father.includes('&') || father.includes('dan') ? `${father} ${mother}` : `${father} & ${mother}`
+    const cleanFather = father.replace(/\s*(?:&|\bdan\b)\s*$/i, '').trim()
+    const cleanMother = mother.replace(/^(?:&|\bdan\b)\s*/i, '').trim()
+    const joiner = /\bdan\b\s*$/i.test(father) || /^dan\b\s+/i.test(mother) ? 'dan' : '&'
+    parents = cleanFather && cleanMother ? `${cleanFather}\n${joiner} ${cleanMother}` : cleanFather || cleanMother
   } else {
     parents = father || mother
   }
   // `child_of` on real data is often the whole sentence already; don't repeat the parents.
-  if (prefix && parents && prefix.includes(parents)) return prefix
-  return [prefix, parents].filter(Boolean).join('\n').trim()
+  if (prefix && father && mother && prefix.includes(father) && prefix.includes(mother)) {
+    return stackParentSentence(prefix)
+  }
+  if (prefix && parents && prefix.includes(parents)) {
+    return stackParentSentence(prefix)
+  }
+  return [stackParentSentence(prefix), parents].filter(Boolean).join('\n').trim()
 }

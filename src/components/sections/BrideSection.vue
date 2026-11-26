@@ -177,8 +177,8 @@ const hasSecondPhoto = computed(() => Boolean(secondPhoto.value))
   --delay: 320ms;
   z-index: 94;
   top: calc(554 * var(--px)); /* 19:546 box y 2715, band-local 554 */
-  left: calc(155 * var(--px));
-  width: calc(286 * var(--px));
+  left: calc(118 * var(--px));
+  width: calc(360 * var(--px));
   font-family: var(--font-body);
   font-weight: 400;
   font-size: calc(20 * var(--px));

@@ -62,8 +62,8 @@ const card = computed(() => {
 const stamp = computed(() => {
   const id = formatEventDateId(event.value?.event_date)
   return id
-    ? { weekday: id.weekday, date: `${id.day}\n${id.monthYear}` }
-    : { weekday: 'Thursday', date: '27\nDecember 2026' }
+    ? { weekday: id.weekday, date: `${id.day} ${id.monthYear}` }
+    : { weekday: 'Thursday', date: '27 December 2026' }
 })
 </script>
 
@@ -110,13 +110,13 @@ const stamp = computed(() => {
   height: calc(v-bind(BAND_HEIGHT) * var(--px));
 }
 
-/* 29:273 — Pinyon Script 40/36, #aa7a3a. */
+/* 29:273 — Pinyon Script 40/36, #aa7a3a, centred inside cartouche 29:253 (x 146, w 304). */
 .resepsi__stampDay {
   --delay: 80ms;
   z-index: 160;
-  top: calc(118 * var(--px)); /* 29:273 box y 6025, band-local 118 */
-  left: calc(248.5 * var(--px));
-  width: calc(99 * var(--px));
+  top: calc(129 * var(--px));
+  left: calc(146 * var(--px));
+  width: calc(304 * var(--px));
   font-family: var(--font-script-date);
   font-weight: 400;
   font-size: calc(40 * var(--px));
@@ -124,18 +124,18 @@ const stamp = computed(() => {
   color: #aa7a3a;
 }
 
-/* 29:272 — Cinzel Bold 20/21, #aa7a3a, two authored lines. */
+/* 29:272 — Cinzel Bold 16/22, #aa7a3a, single line centred inside cartouche 29:253. */
 .resepsi__stampDate {
   --delay: 180ms;
   z-index: 161;
-  top: calc(166 * var(--px)); /* 29:272 box y 6073, band-local 166 */
-  left: calc(185 * var(--px));
-  width: calc(226 * var(--px));
+  top: calc(173 * var(--px));
+  left: calc(146 * var(--px));
+  width: calc(304 * var(--px));
   font-family: var(--font-verse);
   font-weight: 700;
-  font-size: calc(20 * var(--px));
-  line-height: calc(21 * var(--px));
-  white-space: pre-line;
+  font-size: calc(16 * var(--px));
+  line-height: calc(22 * var(--px));
+  white-space: nowrap;
   color: #aa7a3a;
 }
 

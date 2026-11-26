@@ -145,8 +145,8 @@ const parents = computed(() => parentLine(person.value) || fallbackParents.value
   --delay: 320ms;
   z-index: 99;
   top: calc(559 * var(--px)); /* 20:616 box y 3722, band-local 559 */
-  left: calc(147 * var(--px));
-  width: calc(286 * var(--px));
+  left: calc(110 * var(--px));
+  width: calc(360 * var(--px));
   font-family: var(--font-body);
   font-weight: 400;
   font-size: calc(20 * var(--px));

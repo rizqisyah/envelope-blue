@@ -65,12 +65,12 @@ const card = computed(() => {
   }
 })
 
-// 22:845 / 22:844 — the cartouche, on its own three lines.
+// 22:845 / 22:844 — the cartouche, weekday centred above a single-line date.
 const stamp = computed(() => {
   const id = formatEventDateId(event.value?.event_date)
   return id
-    ? { weekday: id.weekday, date: `${id.day}\n${id.monthYear}` }
-    : { weekday: 'Thursday', date: '27\nDecember 2026' }
+    ? { weekday: id.weekday, date: `${id.day} ${id.monthYear}` }
+    : { weekday: 'Thursday', date: '27 December 2026' }
 })
 </script>
 
@@ -114,13 +114,13 @@ const stamp = computed(() => {
   height: calc(v-bind(BAND_HEIGHT) * var(--px));
 }
 
-/* 22:845 — Pinyon Script 40/36, #aa7a3a, centred. The design's own face. */
+/* 22:845 — Pinyon Script 40/36, #aa7a3a, centred inside cartouche 22:842 (x 146, w 304). */
 .akad__stampDay {
   --delay: 80ms;
   z-index: 155;
-  top: calc(539 * var(--px)); /* 22:845 box y 4964, band-local 539 */
-  left: calc(248 * var(--px));
-  width: calc(99 * var(--px));
+  top: calc(548 * var(--px));
+  left: calc(146 * var(--px));
+  width: calc(304 * var(--px));
   font-family: var(--font-script-date);
   font-weight: 400;
   font-size: calc(40 * var(--px));
@@ -128,18 +128,18 @@ const stamp = computed(() => {
   color: #aa7a3a;
 }
 
-/* 22:844 — Cinzel Bold 20/21, #aa7a3a, two authored lines. */
+/* 22:844 — Cinzel Bold 16/22, #aa7a3a, single line centred inside cartouche 22:842. */
 .akad__stampDate {
   --delay: 200ms;
   z-index: 154;
-  top: calc(579 * var(--px)); /* 22:844 box y 5004, band-local 579 */
-  left: calc(186 * var(--px));
-  width: calc(226 * var(--px));
+  top: calc(592 * var(--px));
+  left: calc(146 * var(--px));
+  width: calc(304 * var(--px));
   font-family: var(--font-verse);
   font-weight: 700;
-  font-size: calc(20 * var(--px));
-  line-height: calc(21 * var(--px));
-  white-space: pre-line;
+  font-size: calc(16 * var(--px));
+  line-height: calc(22 * var(--px));
+  white-space: nowrap;
   color: #aa7a3a;
 }
 
